@@ -36,7 +36,9 @@ services:
     image: tecnativa/docker-socket-proxy:latest
     container_name: docker-socket-proxy-watchtower
     labels:
-      com.centurylinklabs.watchtower.monitor-only: "false"
+      # Never let Watchtower update its own socket proxy: stopping it cuts Watchtower off from Docker
+      # mid-update and the new proxy never starts (happened 2026-11-17, down until 2026-12-14).
+      com.centurylinklabs.watchtower.enable: "false"
     restart: unless-stopped
     environment:
       - CONTAINERS=1
