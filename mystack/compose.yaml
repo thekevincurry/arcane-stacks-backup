@@ -169,6 +169,7 @@ services:
       - CF_API_TOKEN=${CF_API_TOKEN}
       - DOMAINS=${CF_DOMAINS}
       - PROXIED=${CF_PROXIED}
+      - IP6_PROVIDER=none  # no IPv6 from CenturyLink; stops the every-5-min detection failures
 
   flaresolverr:
     image: ghcr.io/flaresolverr/flaresolverr:latest
